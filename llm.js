@@ -22,10 +22,11 @@ export async function ask(question) {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.LLM_API_KEY}`,
+
     },
   body: JSON.stringify({
       model: process.env.LLM_MODEL,
-      messages: [{role: "system", content: SYSTEM },{ role: "user", content: question }],
+      messages: [{role: "system", content: SYSTEM },{ role: "user", content: question }],reasoning_effort: "low",
     }),
   });
 
